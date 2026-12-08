@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Pehla Kadam | Job Feed</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, Arial, sans-serif;
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            font-size: 22px;
+            font-weight: 750;
+        }
+
+        nav span {
+            color: #a3e635;
+        }
+
+        .hero {
+            background: #111827;
+            color: white;
+            padding: 35px 20px 65px;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: #a3e635;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 54px);
+            line-height: 1.1;
+            margin: 16px 0;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 1140px;
+            margin: -30px auto 0;
+            padding: 0 16px 40px;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #0000000c;
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input, select, button {
+            width: 100%;
+            min-height: 46px;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        input, select {
+            border: 1px solid #cbd5e1;
+            background: white;
+            padding: 12px;
+            color: #172033;
+        }
+
+        input:focus, select:focus, button:focus-visible {
+            outline: 3px solid #84cc16;
+            outline-offset: 2px;
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            background: #111827;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .results-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0 16px;
+        }
+
+        .results-heading h2 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        #jobCount {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-icon {
+            width: 44px;
+            height: 44px;
+            background: #ecfccb;
+            color: #365314;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .job-card h3 {
+            margin: 16px 0 6px;
+            font-size: 19px;
+        }
+
+        .company {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 18px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .eligible {
+            background: #ecfccb;
+            color: #365314;
+        }
+
+        .card-footer {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 20px;
+            padding-top: 15px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: #64748b;
+            background: white;
+            border-radius: 12px;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 24px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (min-width: 600px) {
+            .job-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns: 2fr 1fr auto;
+                align-items: end;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .job-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>Pehla<span>Kadam.</span></nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">FRESHER OPPORTUNITIES</div>
+        <h1>Your career.<br>Your first step.</h1>
+        <p>
+            Discover entry-level opportunities and
+            internships. Find a role that matches your interests.
+        </p>
+    </div>
+</section>
+
+<main>
+    <section class="filters" aria-label="Job filters">
+
+        <div>
+            <label for="searchInput">Search job roles</label>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="e.g. Backend Engineer, Analyst"
+                maxlength="150">
+        </div>
+
+        <div>
+            <label for="cityFilter">Location</label>
+            <select id="cityFilter">
+                <option value="">All cities</option>
+            </select>
+        </div>
+
+        <button id="clearFilters" type="button">
+            Clear filters
+        </button>
+
+    </section>
+
+    <div class="results-heading">
+        <h2>Explore opportunities</h2>
+        <span id="jobCount" aria-live="polite">Loading...</span>
+    </div>
+
+    <section id="jobList" class="job-grid"
+             aria-label="Job results">
+        <p class="empty">Loading job opportunities...</p>
+    </section>
+
+</main>
+
+<footer>
+    Pehla Kadam · BEEP Engineering Hiring Task
+    <br>
+    Demonstration only. All job listings are fictional.
+</footer>
+
+<script>
+    const cityAliases = {
+        "bangalore": "Bengaluru",
+        "gurgaon": "Gurugram",
+        "delhi": "New Delhi",
+        "navi mumbai": "Mumbai"
+    };
+
+    let jobs = [];
+
+    const jobList = document.getElementById("jobList");
+    const jobCount = document.getElementById("jobCount");
+    const searchInput = document.getElementById("searchInput");
+    const cityFilter = document.getElementById("cityFilter");
+
+    function normalizeCity(city) {
+        const value = city.trim().toLowerCase();
+
+        return Object.hasOwn(cityAliases, value)
+            ? cityAliases[value]
+            : value.replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function minYears(experience) {
+        const value = experience.toLowerCase();
+
+        if (value.includes("fresher") ||
+            value.includes("intern")) {
+            return 0;
+        }
+
+        const numbers = value.match(/\d+/g);
+
+        return numbers
+            ? Math.min(...numbers.map(Number))
+            : null;
+    }
+
+    function isFresher(job) {
+        const years = minYears(job.experience);
+        return years !== null && years <= 1;
+    }
+
+    function dedupe(records) {
+        const seen = new Set();
+
+        return records.filter(job => {
+            const key = JSON.stringify([
+                job.company.trim().toLowerCase(),
+                job.title.trim().toLowerCase(),
+                normalizeCity(job.city).toLowerCase()
+            ]);
+
+            if (seen.has(key)) {
+                return false;
+            }
+
+            seen.add(key);
+            return true;
+        });
+    }
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        element.className = className;
+        element.textContent = text;
+
+        return element;
+    }
+
+    function renderJobs() {
+        const query = searchInput.value.trim().toLowerCase();
+        const city = cityFilter.value;
+
+        const filteredJobs = jobs.filter(job => {
+            const matchesRole = job.title
+                .toLowerCase().includes(query);
+
+            const matchesCity = !city || job.city === city;
+
+            return matchesRole && matchesCity;
+        });
+
+        jobCount.textContent =
+            `${filteredJobs.length} jobs found`;
+
+        jobList.replaceChildren();
+
+        if (filteredJobs.length === 0) {
+            jobList.appendChild(
+                createElement(
+                    "p",
+                    "empty",
+                    "No matching jobs. Try another search or city."
+                )
+            );
+            return;
+        }
+
+        filteredJobs.forEach(job => {
+            const card = document.createElement("article");
+            card.className = "job-card";
+
+            const icon = createElement(
+                "div", "company-icon", job.company[0]
+            );
+
+            icon.setAttribute("aria-hidden", "true");
+
+            const title = createElement(
+                "h3", "", job.title
+            );
+
+            const company = createElement(
+                "p", "company", job.company
+            );
+
+            const tags = document.createElement("div");
+            tags.className = "tags";
+
+            tags.append(
+                createElement("span", "tag", job.city),
+                createElement("span", "tag", job.experience),
+                createElement("span", "tag eligible", "Fresher eligible")
+            );
+
+            const footer = createElement(
+                "div",
+                "card-footer",
+                `Posted: ${job.posted_on} · ${job.id}`
+            );
+
+            card.append(icon, title, company, tags, footer);
+            jobList.appendChild(card);
+        });
+    }
+
+    async function loadJobs() {
+        try {
+            const response = await fetch("./data/jobs.json");
+
+            if (!response.ok) {
+                throw new Error("Unable to load jobs");
+            }
+
+            const records = await response.json();
+
+            if (!Array.isArray(records)) {
+                throw new Error("Invalid dataset");
+            }
+
+            jobs = dedupe(records)
+                .filter(isFresher)
+                .map(job => ({
+                    ...job,
+                    city: normalizeCity(job.city)
+                }))
+                .sort((a, b) =>
+                    b.posted_on.localeCompare(a.posted_on)
+                );
+
+            const cities = [
+                ...new Set(jobs.map(job => job.city))
+            ].sort();
+
+            cities.forEach(city => {
+                const option = document.createElement("option");
+
+                option.value = city;
+                option.textContent = city;
+
+                cityFilter.appendChild(option);
+            });
+
+            renderJobs();
+
+        } catch (error) {
+            jobCount.textContent = "Unavailable";
+
+            jobList.replaceChildren(
+                createElement(
+                    "p",
+                    "empty",
+                    "Unable to load job listings. Please refresh."
+                )
+            );
+        }
+    }
+
+    searchInput.addEventListener("input", renderJobs);
+    cityFilter.addEventListener("change", renderJobs);
+
+    document.getElementById("clearFilters")
+        .addEventListener("click", () => {
+            searchInput.value = "";
+            cityFilter.value = "";
+            renderJobs();
+        });
+
+    loadJobs();
+</script>
+
+</body>
+</html>
